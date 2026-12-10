@@ -1,0 +1,12 @@
+ranking,AUPRC
+"faser score: Identity, fitted",0.7062039224718522
+"faser score: Similarity (mean BLOSUM62), fitted",0.7134119446236993
+"faser score: % positives, fitted",0.6983919100010033
+"faser score: Identity, curve fitted on E <= 1e-3",0.6793275734128378
+"faser score: Similarity, curve fitted on E <= 1e-3",0.697558445346059
+"faser score: Identity, HSSP a/b",0.6940255459675044
+"faser score: Identity, mi-faser 2018 a/b",0.7042029299997004
+Identity alone (ignoring L),0.5859844375169088
+Similarity (mean BLOSUM62) alone (ignoring L),0.5575771860162051
+% positives alone (ignoring L),0.5643391931478081
+random ranking (fraction of positives),0.32501821309763096

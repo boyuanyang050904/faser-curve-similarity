@@ -1,0 +1,6 @@
+__pycache__/
+.ipynb_checkpoints/
+.DS_Store
+# published papers (copyrighted), keep out of a public repo
+documents/*.pdf
+processed data/alignments.parquet

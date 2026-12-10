@@ -1,0 +1,18 @@
+# Versions used to produce the executed notebooks 04-08 and results/ (Python 3.13, Linux x86-64).
+# Notebooks 01-03 were run on macOS arm64 (Python 3.13.9, Anaconda; torch 2.14.0, pandas 2.3.3, numpy 2.3.5,
+# scikit-learn 1.7.2, matplotlib 3.10.6, pyarrow 21.0.0); their outputs do not depend on these versions.
+torch==2.15.0
+biopython==1.88
+pandas==3.1.2
+numpy==2.5.5
+scikit-learn==1.10.0
+matplotlib==3.11.2
+pyarrow==26.0.1
+requests==2.34.2
+nbformat==5.11.1
+nbconvert==7.17.2
+ipykernel==7.4.0
+notebook==7.6.6
+# not a Python package; install separately (must be on PATH as `mmseqs`):
+#   conda install -c conda-forge -c bioconda mmseqs2=18.8cc5c
+#   or the static binary: https://github.com/soedinglab/MMseqs2/releases/tag/18-8cc5c
