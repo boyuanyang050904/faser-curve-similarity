@@ -53,7 +53,7 @@ comparison in notebook 08.
 | 06_curve_fitting | Grid search + PyTorch soft-F1 fit of the faser curve for Id, Sim and PosPct | `results/curve_params.json` |
 | 07_evaluation | Metrics of fitted and reference curves, AUPRC, precision at recall, length bins, mi-faser cut-off, Rost-style plots, L distribution, analyses of the negatives | `results/*.csv`, `results/fig1–fig5*.png` |
 | 08_evalue_sweep | Search again with E ≤ 1e-3, 0.1, 10 and with 3 iterations (E ≤ 1, E ≤ 10); refit and evaluate each | `processed data/evalue_sweep/`, `results/evalue_sweep/` |
-| 09_bootstrap | Bootstrap over target proteins (1,000 replicates, fitted curves fixed; check: over query parent proteins): 95 % CI of F1, AUPRC and ΔF1 Sim − Id, %pos − Id | `results/bootstrap_f1.csv`, `results/fig6_bootstrap_dF1.png` |
+| 09_bootstrap | Bootstrap over target proteins (1,000 replicates, fitted curves fixed; check: over query parent proteins): 95 % CI of F1, AUPRC and ΔF1 Sim − Id, %pos − Id | `results/bootstrap_f1.csv`, `results/fig14_bootstrap_dF1.png` |
 | 10_gap_conventions | Gap conventions: denominator of Id/Sim/%pos and L in f(L) without gaps (A, main), both with gaps (B), or gapped denominator with ungapped L in f (C, mixed); refit, evaluate, target bootstrap of ΔF1 | `results/gap_conventions.csv` |
 
 ## How to reproduce
