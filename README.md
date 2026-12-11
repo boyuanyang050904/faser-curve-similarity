@@ -32,7 +32,7 @@ comparison in notebook 08.
 | `raw data/uniprot_bacteria_exist=1_ec=true.json.gz` | UniProtKB download (14,916 entries), input of notebook 01 |
 | `scripts/mifaser_utils.py` | All shared computations: filtering, gene download, read simulation, translation, MMseqs2 call, labeling and Id/Sim/PosPct, curve fitting, evaluation (AUPRC, recall at fixed precision, L bins) |
 | `scripts/figures.py` | Shared figure functions (Rost-style scatter, L distribution) used by notebooks 07 and 08 |
-| `jupyter notebooks/01–08_*.ipynb` | The pipeline, one notebook per step, executed with outputs |
+| `jupyter notebooks/01–09_*.ipynb` | The pipeline, one notebook per step, executed with outputs |
 | `processed data/` | Output of every step (see below); `evalue_sweep/` holds the alignments of the other search settings |
 | `results/` | Final result tables (CSV/JSON) and figures (PNG) |
 | `results/evalue_sweep/` | E-value sweep: tables and figures per search setting (notebook 08) |
@@ -53,6 +53,7 @@ comparison in notebook 08.
 | 06_curve_fitting | Grid search + PyTorch soft-F1 fit of the faser curve for Id, Sim and PosPct | `results/curve_params.json` |
 | 07_evaluation | Metrics of fitted and reference curves, AUPRC, precision at recall, length bins, mi-faser cut-off, Rost-style plots, L distribution, analyses of the negatives | `results/*.csv`, `results/fig1–fig5*.png` |
 | 08_evalue_sweep | Search again with E ≤ 1e-3, 0.1, 10 and with 3 iterations (E ≤ 1, E ≤ 10); refit and evaluate each | `processed data/evalue_sweep/`, `results/evalue_sweep/` |
+| 09_bootstrap | Bootstrap over target proteins (1,000 replicates, fitted curves fixed; check: over query parent proteins): 95 % CI of F1, AUPRC and ΔF1 Sim − Id, %pos − Id | `results/bootstrap_f1.csv`, `results/fig6_bootstrap_dF1.png` |
 
 ## How to reproduce
 
@@ -62,14 +63,14 @@ comparison in notebook 08.
 ```bash
 cd "jupyter notebooks"
 for nb in 01_rawdatafilter 02_gene_sequences 03_simulate_reads 04_alignment 05_label_metrics \
-          06_curve_fitting 07_evaluation 08_evalue_sweep; do
+          06_curve_fitting 07_evaluation 08_evalue_sweep 09_bootstrap; do
     jupyter nbconvert --to notebook --execute --inplace "$nb.ipynb"
 done
 ```
 
 Notebooks 01–07 take about 7 minutes on 4 CPU cores (MMseqs2 about 2 min, curve fitting about 2 min).
 Notebook 08 reads the cached alignments in `processed data/evalue_sweep/` (about 6 min); if that folder is
-deleted it runs the five extra searches again (about 30 min in total).
+deleted it runs the five extra searches again (about 30 min in total). Notebook 09 takes about 3 min.
 Notebook 02 reads the NCBI/ENA download caches in `processed data/`; without them it downloads again over the
 internet (about 1.5 hours, ≤ 3 requests per second as NCBI requires), and records updated in the databases since
 December 2026 could change a few genes. Read simulation uses a fixed random seed (2026), so the reads and all
@@ -96,6 +97,7 @@ later results are reproducible.
 | 1,094 negatives with 100 % identity come from flank reads | `07_evaluation` (last table) |
 | E-value sweep: alignments, positive rate, short alignments, fitted a, b, F1, AUPRC per setting | `08_evalue_sweep`; `results/evalue_sweep/curve_params_by_setting.csv`, `L_distribution_bins_by_setting.csv` |
 | Earlier baseline (E ≤ 1e-3): Id F1 0.712, Sim F1 0.718, AUPRC 0.766 / 0.772 | `results/evalue_sweep/curve_params_by_setting.csv`, `metrics_by_setting.csv` |
+| Sim − Id: ΔF1 = +0.009, 95 % CI [0.007, 0.012] (bootstrap over target proteins), ΔAUPRC = +0.007 [0.005, 0.009]; %pos − Id ΔF1 = −0.008 [−0.012, −0.005] | `09_bootstrap`; `results/bootstrap_f1.csv` |
 | All curves evaluated on each setting's alignments | `results/evalue_sweep/metrics_by_setting.csv` |
 | Figures 1–5 | `results/fig1_curves_density.png`, `fig2_precision_recall.png`, `fig3_metrics_by_length.png`, `fig4_rost_style_{id,sim,pospct}.png`, `fig5_L_distribution.png` |
 | Sweep figures | `results/evalue_sweep/fig_L_distribution_by_setting.png`, `fig_curves_by_setting.png`, `<setting>/fig4_rost_style_*.png` |
